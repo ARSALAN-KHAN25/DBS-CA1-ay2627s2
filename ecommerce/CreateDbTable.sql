@@ -9,6 +9,8 @@
 
 DROP TABLE IF EXISTS public.sale_order_item CASCADE;
 DROP TABLE IF EXISTS public.sale_order CASCADE;
+DROP TABLE IF EXISTS public.comment CASCADE;
+DROP TABLE IF EXISTS public.review CASCADE;
 DROP TABLE IF EXISTS public.member CASCADE;
 DROP TABLE IF EXISTS public.member_role CASCADE;
 DROP TABLE IF EXISTS public.product CASCADE;
@@ -60,4 +62,31 @@ CREATE TABLE public.sale_order_item (
     quantity NUMERIC NOT NULL,
     CONSTRAINT fk_sale_order_item_sale_order FOREIGN KEY (sale_order_id) REFERENCES public.sale_order(id),
     CONSTRAINT fk_sale_order_item_product FOREIGN KEY (product_id) REFERENCES public.product(id)
+);
+
+CREATE TABLE public.review (
+    id SERIAL PRIMARY KEY,
+    member_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    rating SMALLINT NOT NULL,
+    review_text TEXT NOT NULL,
+    created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    CONSTRAINT fk_review_member FOREIGN KEY (member_id) REFERENCES public.member(id),
+    CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES public.product(id)
+);
+
+CREATE TABLE public.comment (
+    id SERIAL PRIMARY KEY,
+    review_id INTEGER NOT NULL,
+    member_id INTEGER NOT NULL,
+    parent_comment_id INTEGER,
+    comment_text TEXT NOT NULL,
+    created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    CONSTRAINT uq_comment_id_review UNIQUE (id, review_id),
+    CONSTRAINT fk_comment_review FOREIGN KEY (review_id) REFERENCES public.review(id),
+    CONSTRAINT fk_comment_member FOREIGN KEY (member_id) REFERENCES public.member(id),
+    CONSTRAINT fk_comment_parent_same_review
+        FOREIGN KEY (parent_comment_id, review_id)
+        REFERENCES public.comment(id, review_id)
 );
