@@ -44,6 +44,9 @@ app.get("/review/delete", (req, res) => {
 app.get("/admin/dashboard/salesOrderSummary", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "admin", "dashboard", "salesOrderSummary", "index.html"));
 });
+app.get("/admin/dashboard", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin", "dashboard", "index.html"));
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
