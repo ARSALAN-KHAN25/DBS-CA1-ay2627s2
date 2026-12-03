@@ -44,7 +44,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 
       setTimeout(() => {
         if (parseInt(data.member.role) === 1) {
-          window.location.href = "/admin/dashboard/salesOrderSummary";
+          window.location.href = "/admin/dashboard";
         } else {
           window.location.href = "/product/retrieve";
         }

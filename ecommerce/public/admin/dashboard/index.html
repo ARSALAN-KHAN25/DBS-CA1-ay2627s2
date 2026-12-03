@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – HydroMax Shop</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="/admin/dashboard"><span aria-hidden="true">💧</span> HydroMax Shop</a>
+    <div class="nav-actions"><span>Admin: <strong id="navUsername">Admin</strong></span><button class="logout" type="button" onclick="logout()">Logout</button></div>
+  </nav>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="sidebar-header" href="/admin/dashboard"><span aria-hidden="true">🏠</span> Dashboard Menu</a>
+      <a class="sidebar-link" href="/admin/dashboard/salesOrderSummary"><span aria-hidden="true">📊</span> Sales Order Summary</a>
+    </aside>
+    <main class="content">
+      <section class="welcome-card">
+        <span class="eyebrow">ADMIN DASHBOARD</span>
+        <h1>WELCOME <span id="welcomeUsername">Admin</span></h1>
+        <p>Welcome to your HydroMax Shop admin dashboard.</p>
+        <a class="primary-link" href="/admin/dashboard/salesOrderSummary">View Sales Order Summary <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
