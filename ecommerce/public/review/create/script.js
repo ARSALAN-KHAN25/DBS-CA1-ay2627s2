@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("reviewForm");
   const message = document.getElementById("formMessage");
   const backButton = document.getElementById("backButton");
+  const successModal = document.getElementById("successModal");
+  const successClose = document.getElementById("successClose");
 
   if (!localStorage.getItem("token")) {
     window.location.href = "/auth/login";
@@ -16,6 +18,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (productName) heading.textContent = `Review of ${productName}`;
 
   backButton.addEventListener("click", () => {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = "/product/retrieve";
+  });
+
+  successClose.addEventListener("click", () => {
     if (window.history.length > 1) window.history.back();
     else window.location.href = "/product/retrieve";
   });
@@ -50,7 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Unable to save your review.");
       }
-      message.textContent = result.message;
+      message.textContent = "";
+      successModal.hidden = false;
+      successClose.focus();
       form.reset();
       productIdInput.value = productId;
     } catch (err) {
