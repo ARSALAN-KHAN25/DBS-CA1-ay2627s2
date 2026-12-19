@@ -1,4 +1,4 @@
--- Run this once against the ecommerce database to enable review submissions.
+-- Run this against the ecommerce database to enable review creation.
 CREATE OR REPLACE PROCEDURE public.create_review(
     IN p_member_id INTEGER,
     IN p_product_id INTEGER,
