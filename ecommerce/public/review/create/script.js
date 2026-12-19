@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const productIdInput = document.getElementById("productId");
   const form = document.getElementById("reviewForm");
   const message = document.getElementById("formMessage");
+  const backButton = document.getElementById("backButton");
 
   if (!localStorage.getItem("token")) {
     window.location.href = "/auth/login";
@@ -13,6 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (productId) productIdInput.value = productId;
   if (productName) heading.textContent = `Review of ${productName}`;
+
+  backButton.addEventListener("click", () => {
+    if (window.history.length > 1) window.history.back();
+    else window.location.href = "/product/retrieve";
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -24,5 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     message.classList.remove("error");
     message.textContent = "Review details are ready. Saving is not connected yet.";
+    backButton.hidden = false;
   });
 });
