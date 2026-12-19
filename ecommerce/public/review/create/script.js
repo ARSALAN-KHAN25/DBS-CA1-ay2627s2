@@ -30,6 +30,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
     message.classList.remove("error");
     message.textContent = "Review details are ready. Saving is not connected yet.";
-    backButton.hidden = false;
   });
 });
