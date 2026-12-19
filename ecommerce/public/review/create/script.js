@@ -1,11 +1,28 @@
-// TODO: Implement the necessary code for create review functionality
-
 document.addEventListener("DOMContentLoaded", () => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-        window.location.href = "/auth/login";
-        return;
+  const productId = localStorage.getItem("selectedProductId");
+  const productName = localStorage.getItem("selectedProductName");
+  const heading = document.getElementById("reviewHeading");
+  const productIdInput = document.getElementById("productId");
+  const form = document.getElementById("reviewForm");
+  const message = document.getElementById("formMessage");
+
+  if (!localStorage.getItem("token")) {
+    window.location.href = "/auth/login";
+    return;
+  }
+
+  if (productId) productIdInput.value = productId;
+  if (productName) heading.textContent = `Review of ${productName}`;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!productId) {
+      message.textContent = "Select a product before writing a review.";
+      message.classList.add("error");
+      return;
     }
-    const username = localStorage.getItem("username") || "User";
-    document.getElementById("navUsername").textContent = username;
+
+    message.classList.remove("error");
+    message.textContent = "Review details are ready. Saving is not connected yet.";
+  });
 });
