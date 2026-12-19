@@ -1,0 +1,30 @@
+const reviewModel = require("../models/reviewModel");
+
+const createReview = async (req, res) => {
+  const productId = Number(req.body.productId);
+  const rating = Number(req.body.rating);
+  const reviewText = typeof req.body.reviewText === "string" ? req.body.reviewText.trim() : "";
+
+  if (!Number.isInteger(productId) || productId < 1) {
+    return res.status(400).json({ success: false, message: "A valid product is required." });
+  }
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return res.status(400).json({ success: false, message: "Rating must be between 1 and 5." });
+  }
+  if (!reviewText) {
+    return res.status(400).json({ success: false, message: "Review text is required." });
+  }
+
+  try {
+    await reviewModel.createReview(req.user.id, productId, rating, reviewText);
+    return res.status(201).json({ success: true, message: "Review submitted successfully." });
+  } catch (err) {
+    console.error(err);
+    if (err.code === "23503") {
+      return res.status(404).json({ success: false, message: "The selected product or member was not found." });
+    }
+    return res.status(500).json({ success: false, message: "Unable to save your review. Please try again." });
+  }
+};
+
+module.exports = { createReview };

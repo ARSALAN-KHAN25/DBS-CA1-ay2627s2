@@ -1,0 +1,33 @@
+-- Run this once against the ecommerce database to enable review submissions.
+CREATE OR REPLACE PROCEDURE public.create_review(
+    IN p_member_id INTEGER,
+    IN p_product_id INTEGER,
+    IN p_rating SMALLINT,
+    IN p_review_text TEXT
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    IF p_rating < 1 OR p_rating > 5 THEN
+        RAISE EXCEPTION 'Rating must be between 1 and 5.'
+            USING ERRCODE = '22023';
+    END IF;
+
+    INSERT INTO public.review (
+        member_id,
+        product_id,
+        rating,
+        review_text,
+        created_at,
+        updated_at
+    )
+    VALUES (
+        p_member_id,
+        p_product_id,
+        p_rating,
+        p_review_text,
+        CURRENT_TIMESTAMP,
+        CURRENT_TIMESTAMP
+    );
+END;
+$$;
