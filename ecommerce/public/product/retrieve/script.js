@@ -113,10 +113,28 @@ function filterProducts() {
   renderProducts(filtered);
 }
 
-function goToReview(productId, productName) {
-  localStorage.setItem("selectedProductId", productId);
-  localStorage.setItem("selectedProductName", decodeURIComponent(productName));
-  window.location.href = "/review/create";
+async function goToReview(productId, productName) {
+  const token = localStorage.getItem("token");
+  try {
+    const response = await fetch(`/api/review/can-review/${productId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      alert(result.message || "Unable to check whether you can review this product.");
+      return;
+    }
+    if (!result.canReview) {
+      alert("You can't review this item because you haven't purchased it.");
+      return;
+    }
+
+    localStorage.setItem("selectedProductId", productId);
+    localStorage.setItem("selectedProductName", decodeURIComponent(productName));
+    window.location.href = "/review/create";
+  } catch (err) {
+    alert("Unable to check whether you can review this product. Please try again.");
+  }
 }
 
 function logout() {

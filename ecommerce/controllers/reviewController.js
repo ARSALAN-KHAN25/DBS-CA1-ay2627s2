@@ -1,5 +1,24 @@
 const reviewModel = require("../models/reviewModel");
 
+const canReviewProduct = async (req, res) => {
+  const productId = Number(req.params.productId);
+  if (!Number.isInteger(productId) || productId < 1) {
+    return res.status(400).json({ success: false, message: "A valid product is required." });
+  }
+
+  try {
+    const canReview = await reviewModel.canReviewProduct(req.user.id, productId);
+    return res.json({
+      success: true,
+      canReview,
+      message: canReview ? "You can review this product." : "You can't review this product because you haven't purchased it.",
+    });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ success: false, message: "Unable to check review eligibility." });
+  }
+};
+
 const getMyReviews = async (req, res) => {
   try {
     const reviews = await reviewModel.getReviewsByMember(req.user.id);
@@ -43,4 +62,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, getMyReviews };
+module.exports = { createReview, canReviewProduct, getMyReviews };

@@ -43,3 +43,23 @@ BEGIN
     );
 END;
 $$;
+
+CREATE OR REPLACE PROCEDURE public.can_review_product(
+    IN p_member_id INTEGER,
+    IN p_product_id INTEGER,
+    INOUT p_can_review BOOLEAN
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    SELECT EXISTS (
+        SELECT 1
+        FROM public.sale_order so
+        JOIN public.sale_order_item soi ON soi.sale_order_id = so.id
+        WHERE so.member_id = p_member_id
+          AND soi.product_id = p_product_id
+          AND UPPER(so.status) = 'COMPLETED'
+    )
+    INTO p_can_review;
+END;
+$$;

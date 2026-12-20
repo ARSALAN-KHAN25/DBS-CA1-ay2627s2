@@ -4,6 +4,7 @@ const reviewController = require("../controllers/reviewController");
 const { verifyToken } = require("../middleware/auth");
 
 router.post("/create", verifyToken, reviewController.createReview);
+router.get("/can-review/:productId", verifyToken, reviewController.canReviewProduct);
 router.get("/mine", verifyToken, reviewController.getMyReviews);
 
 module.exports = router;
