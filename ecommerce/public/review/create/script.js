@@ -5,7 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const productIdInput = document.getElementById("productId");
   const form = document.getElementById("reviewForm");
   const message = document.getElementById("formMessage");
-  const backButton = document.getElementById("backButton");
   const successModal = document.getElementById("successModal");
   const successClose = document.getElementById("successClose");
 
@@ -16,11 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (productId) productIdInput.value = productId;
   if (productName) heading.textContent = `Review of ${productName}`;
-
-  backButton.addEventListener("click", () => {
-    if (window.history.length > 1) window.history.back();
-    else window.location.href = "/product/retrieve";
-  });
 
   successClose.addEventListener("click", () => {
     if (window.history.length > 1) window.history.back();

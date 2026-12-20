@@ -59,8 +59,6 @@ button {
   cursor: pointer;
 }
 button:hover { background: #194983; }
-.back-button { margin-left: 8px; background: #667085; }
-.back-button:hover { background: #475467; }
 .form-message { min-height: 1.2em; margin: 12px 0 0; color: #247044; }
 .form-message.error { color: #b42318; }
 
