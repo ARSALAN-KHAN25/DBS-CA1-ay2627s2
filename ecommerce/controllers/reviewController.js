@@ -30,6 +30,12 @@ const createReview = async (req, res) => {
     return res.status(201).json({ success: true, message: "Review submitted successfully." });
   } catch (err) {
     console.error(err);
+    if (err.code === "42501") {
+      return res.status(403).json({
+        success: false,
+        message: "You can only review a product after completing a purchase.",
+      });
+    }
     if (err.code === "23503") {
       return res.status(404).json({ success: false, message: "The selected product or member was not found." });
     }

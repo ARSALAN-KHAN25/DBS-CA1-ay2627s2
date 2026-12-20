@@ -8,6 +8,18 @@ CREATE OR REPLACE PROCEDURE public.create_review(
 LANGUAGE plpgsql
 AS $$
 BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM public.sale_order so
+        JOIN public.sale_order_item soi ON soi.sale_order_id = so.id
+        WHERE so.member_id = p_member_id
+          AND soi.product_id = p_product_id
+          AND UPPER(so.status) = 'COMPLETED'
+    ) THEN
+        RAISE EXCEPTION 'You can only review products you have purchased.'
+            USING ERRCODE = '42501';
+    END IF;
+
     IF p_rating < 1 OR p_rating > 5 THEN
         RAISE EXCEPTION 'Rating must be between 1 and 5.'
             USING ERRCODE = '22023';
