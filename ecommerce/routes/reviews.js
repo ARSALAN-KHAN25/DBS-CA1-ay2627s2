@@ -5,6 +5,7 @@ const { verifyToken } = require("../middleware/auth");
 
 router.post("/create", verifyToken, reviewController.createReview);
 router.get("/can-review/:productId", verifyToken, reviewController.canReviewProduct);
+router.get("/reviewable-products", verifyToken, reviewController.getReviewableProducts);
 router.get("/mine", verifyToken, reviewController.getMyReviews);
 
 module.exports = router;

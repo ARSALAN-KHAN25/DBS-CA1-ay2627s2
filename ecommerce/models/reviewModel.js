@@ -18,9 +18,14 @@ const canReviewProduct = async (memberId, productId) => {
   return result.rows[0]?.pCanReview === true;
 };
 
+const getReviewableProducts = async (memberId) => {
+  const result = await query("CALL public.get_reviewable_products($1, $2)", [memberId, null]);
+  return result.rows[0]?.pProducts || [];
+};
+
 const getReviewsByMember = async (memberId) => {
   const result = await query("CALL public.get_reviews_by_member($1, $2)", [memberId, null]);
   return result.rows[0]?.pReviews || [];
 };
 
-module.exports = { createReview, canReviewProduct, getReviewsByMember };
+module.exports = { createReview, canReviewProduct, getReviewableProducts, getReviewsByMember };

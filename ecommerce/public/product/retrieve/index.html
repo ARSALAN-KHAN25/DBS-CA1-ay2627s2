@@ -17,7 +17,7 @@
     <div class="nav-links">
       <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
       <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
-      <a href="#productCount" class="nav-link">Write a Review</a>
+      <a href="#productCount" class="nav-link" id="reviewableProductsLink">Write a Review</a>
       <button class="btn-logout" onclick="logout()">Logout</button>
     </div>
   </nav>
@@ -63,6 +63,7 @@
     <!-- Stats Bar -->
     <div class="stats-bar">
       <span id="productCount">Loading products...</span>
+      <button id="showAllProducts" class="btn-show-all" type="button" hidden>Show all products</button>
     </div>
 
     <!-- Message -->

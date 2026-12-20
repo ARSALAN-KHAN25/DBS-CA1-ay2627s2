@@ -19,6 +19,16 @@ const canReviewProduct = async (req, res) => {
   }
 };
 
+const getReviewableProducts = async (req, res) => {
+  try {
+    const products = await reviewModel.getReviewableProducts(req.user.id);
+    return res.json({ success: true, products });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ success: false, message: "Unable to load products you can review." });
+  }
+};
+
 const getMyReviews = async (req, res) => {
   try {
     const reviews = await reviewModel.getReviewsByMember(req.user.id);
@@ -62,4 +72,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, canReviewProduct, getMyReviews };
+module.exports = { createReview, canReviewProduct, getReviewableProducts, getMyReviews };
