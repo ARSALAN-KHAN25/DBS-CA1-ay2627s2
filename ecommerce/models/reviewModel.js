@@ -45,4 +45,15 @@ const getReviewsByMember = async (memberId) => {
   return result.rows[0]?.pReviews || [];
 };
 
-module.exports = { createReview, canReviewProduct, getReviewableProducts, getReviewsByMember };
+const updateReview = async (memberId, reviewId, rating, reviewText) => {
+  const result = await query(
+    `UPDATE public.review
+     SET rating = $3, review_text = $4, updated_at = CURRENT_TIMESTAMP
+     WHERE id = $1 AND member_id = $2
+     RETURNING id`,
+    [reviewId, memberId, rating, reviewText]
+  );
+  return result.rowCount > 0;
+};
+
+module.exports = { createReview, canReviewProduct, getReviewableProducts, getReviewsByMember, updateReview };

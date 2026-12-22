@@ -7,5 +7,6 @@ router.post("/create", verifyToken, reviewController.createReview);
 router.get("/can-review/:productId", verifyToken, reviewController.canReviewProduct);
 router.get("/reviewable-products", verifyToken, reviewController.getReviewableProducts);
 router.get("/mine", verifyToken, reviewController.getMyReviews);
+router.put("/:reviewId", verifyToken, reviewController.updateReview);
 
 module.exports = router;

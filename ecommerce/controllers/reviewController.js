@@ -44,6 +44,33 @@ const getMyReviews = async (req, res) => {
   }
 };
 
+const updateReview = async (req, res) => {
+  const reviewId = Number(req.params.reviewId);
+  const rating = Number(req.body.rating);
+  const reviewText = typeof req.body.reviewText === "string" ? req.body.reviewText.trim() : "";
+
+  if (!Number.isInteger(reviewId) || reviewId < 1) {
+    return res.status(400).json({ success: false, message: "A valid review is required." });
+  }
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return res.status(400).json({ success: false, message: "Rating must be between 1 and 5." });
+  }
+  if (!reviewText) {
+    return res.status(400).json({ success: false, message: "Review text is required." });
+  }
+
+  try {
+    const updated = await reviewModel.updateReview(req.user.id, reviewId, rating, reviewText);
+    if (!updated) {
+      return res.status(404).json({ success: false, message: "Review not found." });
+    }
+    return res.json({ success: true, message: "Review updated successfully." });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ success: false, message: "Unable to update review. Please try again." });
+  }
+};
+
 const createReview = async (req, res) => {
   const productId = Number(req.body.productId);
   const rating = Number(req.body.rating);
@@ -83,4 +110,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, canReviewProduct, getReviewableProducts, getMyReviews };
+module.exports = { createReview, canReviewProduct, getReviewableProducts, getMyReviews, updateReview };
