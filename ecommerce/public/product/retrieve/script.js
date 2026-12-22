@@ -158,7 +158,9 @@ async function goToReview(productId, productName) {
       return;
     }
     if (!result.canReview) {
-      alert("You can't review this item because you haven't purchased it.");
+      alert(result.message || (result.reason === "already_reviewed"
+        ? "You have already reviewed this product."
+        : "You can review this product after completing an order containing it."));
       return;
     }
 

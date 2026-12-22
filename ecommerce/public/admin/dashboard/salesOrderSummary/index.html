@@ -151,10 +151,39 @@
           <div class="filter-group">
             <label class="filter-label">Sort By</label>
             <select id="sortBy" class="filter-input">
-              <option value="order_date">Order Date (Latest First)</option>
-              <option value="total_amount">Total Amount (Highest First)</option>
+              <option value="latest_order">Latest Order</option>
+              <option value="total_sales">Total Sales (Highest First)</option>
               <option value="customer_name">Customer Name (A–Z)</option>
-              <option value="status">Status</option>
+              <option value="order_count">Number of Orders</option>
+              <option value="units_sold">Units Sold</option>
+              <option value="average_order_value">Average Order Value</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="groupBy">Summarize By</label>
+            <select id="groupBy" class="filter-input">
+              <option value="product">Product</option>
+              <option value="age_group">Age Group</option>
+              <option value="member">Member</option>
+              <option value="status">Order Status</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="viewMode">Results View</label>
+            <select id="viewMode" class="filter-input">
+              <option value="details">Order Details</option>
+              <option value="summary">Grouped Summary</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="ageGroupFilter">Age Group</label>
+            <select id="ageGroupFilter" class="filter-input">
+              <option value="">All Age Groups</option>
+              <option value="Under 18">Under 18</option><option value="18-24">18-24</option>
+              <option value="25-34">25-34</option><option value="35-44">35-44</option>
+              <option value="45-54">45-54</option><option value="55+">55+</option>
+              <option value="Unknown">Unknown</option>
             </select>
           </div>
 
@@ -203,21 +232,13 @@
           <table class="data-table" id="summaryTable">
             <thead>
               <tr>
-                <th>Order ID</th>
-                <th>Order Date</th>
-                <th>Customer Name</th>
-                <th>Gender</th>
-                <th>Product Name</th>
-                <th>Category</th>
-                <th>Qty</th>
-                <th>Unit Price</th>
-                <th>Total Amount</th>
-                <th>Status</th>
+                <th>Group</th><th>Orders</th><th>Units Sold</th><th>Total Sales</th>
+                <th>Average Order Value</th><th>Members</th><th>Latest Order</th>
               </tr>
             </thead>
             <tbody id="summaryTableBody">
               <tr>
-                <td colspan="10" class="table-placeholder">
+                <td colspan="7" class="table-placeholder">
                   <div class="placeholder-content">
                     <div class="placeholder-icon">📊</div>
                     <p>Use the filters above and click <strong>Search</strong> to load data.</p>

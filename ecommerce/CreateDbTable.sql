@@ -73,7 +73,8 @@ CREATE TABLE public.review (
     created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
     updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
     CONSTRAINT fk_review_member FOREIGN KEY (member_id) REFERENCES public.member(id),
-    CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES public.product(id)
+    CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES public.product(id),
+    CONSTRAINT uq_review_member_product UNIQUE (member_id, product_id)
 );
 
 CREATE TABLE public.comment (
@@ -84,9 +85,9 @@ CREATE TABLE public.comment (
     comment_text TEXT NOT NULL,
     created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
     CONSTRAINT uq_comment_id_review UNIQUE (id, review_id),
-    CONSTRAINT fk_comment_review FOREIGN KEY (review_id) REFERENCES public.review(id),
+    CONSTRAINT fk_comment_review FOREIGN KEY (review_id) REFERENCES public.review(id) ON DELETE CASCADE,
     CONSTRAINT fk_comment_member FOREIGN KEY (member_id) REFERENCES public.member(id),
     CONSTRAINT fk_comment_parent_same_review
         FOREIGN KEY (parent_comment_id, review_id)
-        REFERENCES public.comment(id, review_id)
+        REFERENCES public.comment(id, review_id) ON DELETE CASCADE
 );

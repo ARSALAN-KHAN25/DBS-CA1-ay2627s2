@@ -20,6 +20,14 @@ BEGIN
             USING ERRCODE = '42501';
     END IF;
 
+    IF EXISTS (
+        SELECT 1 FROM public.review r
+        WHERE r.member_id = p_member_id AND r.product_id = p_product_id
+    ) THEN
+        RAISE EXCEPTION 'You have already reviewed this product.'
+            USING ERRCODE = '23505';
+    END IF;
+
     IF p_rating < 1 OR p_rating > 5 THEN
         RAISE EXCEPTION 'Rating must be between 1 and 5.'
             USING ERRCODE = '22023';
@@ -59,6 +67,9 @@ BEGIN
         WHERE so.member_id = p_member_id
           AND soi.product_id = p_product_id
           AND UPPER(so.status) = 'COMPLETED'
+    ) AND NOT EXISTS (
+        SELECT 1 FROM public.review r
+        WHERE r.member_id = p_member_id AND r.product_id = p_product_id
     )
     INTO p_can_review;
 END;

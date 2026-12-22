@@ -30,6 +30,10 @@ BEGIN
         JOIN public.sale_order so ON so.id = soi.sale_order_id
         WHERE so.member_id = p_member_id
           AND UPPER(so.status) = 'COMPLETED'
+          AND NOT EXISTS (
+              SELECT 1 FROM public.review r
+              WHERE r.member_id = p_member_id AND r.product_id = p.id
+          )
     ) eligible;
 END;
 $$;
