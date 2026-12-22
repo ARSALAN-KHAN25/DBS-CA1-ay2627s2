@@ -73,7 +73,8 @@ CREATE TABLE public.review (
     created_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
     updated_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
     CONSTRAINT fk_review_member FOREIGN KEY (member_id) REFERENCES public.member(id),
-    CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES public.product(id)
+    CONSTRAINT fk_review_product FOREIGN KEY (product_id) REFERENCES public.product(id),
+    CONSTRAINT uq_review_member_product UNIQUE (member_id, product_id)
 );
 
 CREATE TABLE public.comment (

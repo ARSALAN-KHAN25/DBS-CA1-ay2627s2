@@ -7,11 +7,16 @@ const canReviewProduct = async (req, res) => {
   }
 
   try {
-    const canReview = await reviewModel.canReviewProduct(req.user.id, productId);
+    const eligibility = await reviewModel.canReviewProduct(req.user.id, productId);
     return res.json({
       success: true,
-      canReview,
-      message: canReview ? "You can review this product." : "You can't review this product because you haven't purchased it.",
+      canReview: eligibility.canReview,
+      reason: eligibility.reason,
+      message: eligibility.canReview
+        ? "You can review this product."
+        : eligibility.reason === "already_reviewed"
+          ? "You have already reviewed this product."
+          : "You can review this product after completing an order containing it.",
     });
   } catch (err) {
     console.error(err);
@@ -63,6 +68,12 @@ const createReview = async (req, res) => {
       return res.status(403).json({
         success: false,
         message: "You can only review a product after completing a purchase.",
+      });
+    }
+    if (err.code === "23505") {
+      return res.status(409).json({
+        success: false,
+        message: "You have already reviewed this product.",
       });
     }
     if (err.code === "23503") {
