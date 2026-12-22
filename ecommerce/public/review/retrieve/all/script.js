@@ -54,7 +54,10 @@ function renderReviews(reviews) {
     rating.className = "rating";
     rating.textContent = `${"★".repeat(Number(review.rating))}${"☆".repeat(5 - Number(review.rating))} (${review.rating}/5)`;
     const date = document.createElement("span");
-    date.textContent = `Created ${formatDate(review.createdAt)}`;
+    const hasBeenUpdated = review.updatedAt && new Date(review.updatedAt) > new Date(review.createdAt);
+    date.textContent = hasBeenUpdated
+      ? `Updated ${formatDate(review.updatedAt)}`
+      : `Created ${formatDate(review.createdAt)}`;
     meta.append(rating, date);
 
     const text = document.createElement("p");
