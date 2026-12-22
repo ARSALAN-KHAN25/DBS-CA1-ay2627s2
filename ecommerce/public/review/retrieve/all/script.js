@@ -71,11 +71,34 @@ function renderReviews(reviews) {
     editButton.className = "edit-review-button";
     editButton.textContent = "Edit review";
     editButton.addEventListener("click", () => showEditForm(card, review));
-    actions.append(editButton);
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-review-button";
+    deleteButton.textContent = "Delete review";
+    deleteButton.addEventListener("click", () => deleteReview(review.id));
+    actions.append(editButton, deleteButton);
 
     card.append(title, meta, text, actions);
     list.append(card);
   });
+}
+
+async function deleteReview(reviewId) {
+  if (!window.confirm("Delete this review? You can review the product again after deletion if you have a completed order.")) return;
+  const token = localStorage.getItem("token");
+  try {
+    const response = await fetch(`/api/review/${reviewId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.message || "Unable to delete your review.");
+    await loadMyReviews(token);
+  } catch (err) {
+    const message = document.getElementById("pageMessage");
+    message.textContent = err.message || "Unable to delete your review. Please try again.";
+    message.classList.add("error");
+  }
 }
 
 function showEditForm(card, review) {

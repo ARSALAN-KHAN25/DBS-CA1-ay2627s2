@@ -56,4 +56,14 @@ const updateReview = async (memberId, reviewId, rating, reviewText) => {
   return result.rowCount > 0;
 };
 
-module.exports = { createReview, canReviewProduct, getReviewableProducts, getReviewsByMember, updateReview };
+const deleteReview = async (memberId, reviewId) => {
+  const result = await query(
+    `DELETE FROM public.review
+     WHERE id = $1 AND member_id = $2
+     RETURNING id`,
+    [reviewId, memberId]
+  );
+  return result.rowCount > 0;
+};
+
+module.exports = { createReview, canReviewProduct, getReviewableProducts, getReviewsByMember, updateReview, deleteReview };

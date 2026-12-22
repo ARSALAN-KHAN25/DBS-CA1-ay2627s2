@@ -71,6 +71,29 @@ const updateReview = async (req, res) => {
   }
 };
 
+const deleteReview = async (req, res) => {
+  const reviewId = Number(req.params.reviewId);
+  if (!Number.isInteger(reviewId) || reviewId < 1) {
+    return res.status(400).json({ success: false, message: "A valid review is required." });
+  }
+  try {
+    const deleted = await reviewModel.deleteReview(req.user.id, reviewId);
+    if (!deleted) {
+      return res.status(404).json({ success: false, message: "Review not found." });
+    }
+    return res.json({ success: true, message: "Review deleted successfully." });
+  } catch (err) {
+    console.error(err);
+    if (err.code === "23503") {
+      return res.status(409).json({
+        success: false,
+        message: "Unable to delete this review while related comments exist. Apply the review deletion database script first.",
+      });
+    }
+    return res.status(500).json({ success: false, message: "Unable to delete review. Please try again." });
+  }
+};
+
 const createReview = async (req, res) => {
   const productId = Number(req.body.productId);
   const rating = Number(req.body.rating);
@@ -110,4 +133,4 @@ const createReview = async (req, res) => {
   }
 };
 
-module.exports = { createReview, canReviewProduct, getReviewableProducts, getMyReviews, updateReview };
+module.exports = { createReview, canReviewProduct, getReviewableProducts, getMyReviews, updateReview, deleteReview };

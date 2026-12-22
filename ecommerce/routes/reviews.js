@@ -8,5 +8,6 @@ router.get("/can-review/:productId", verifyToken, reviewController.canReviewProd
 router.get("/reviewable-products", verifyToken, reviewController.getReviewableProducts);
 router.get("/mine", verifyToken, reviewController.getMyReviews);
 router.put("/:reviewId", verifyToken, reviewController.updateReview);
+router.delete("/:reviewId", verifyToken, reviewController.deleteReview);
 
 module.exports = router;
