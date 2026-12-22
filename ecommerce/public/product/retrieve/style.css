@@ -1,5 +1,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Segoe UI', Arial, sans-serif;
   background: #f4f7fb;
@@ -136,12 +138,28 @@ body {
 
 /* Stats Bar */
 .stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  scroll-margin-top: 72px;
   font-size: 0.88rem;
   color: #666;
   margin-bottom: 20px;
   padding: 8px 0;
   border-bottom: 1px solid #e8ecf0;
 }
+.btn-show-all {
+  padding: 8px 13px;
+  border: 1px solid #1b6ca8;
+  border-radius: 5px;
+  background: #fff;
+  color: #1b6ca8;
+  font: inherit;
+  cursor: pointer;
+}
+.btn-show-all:hover { background: #eef6fb; }
+.btn-show-all[hidden] { display: none; }
 
 /* Product Grid */
 .product-grid {

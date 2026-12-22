@@ -1,4 +1,6 @@
 let allProducts = [];
+let reviewableProducts = [];
+let showingReviewableProducts = false;
 
 document.addEventListener("DOMContentLoaded", () => {
   const username = localStorage.getItem("username") || "User";
@@ -9,6 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = "/auth/login";
     return;
   }
+  document.getElementById("reviewableProductsLink").addEventListener("click", (event) => {
+    event.preventDefault();
+    loadReviewableProducts();
+  });
+  document.getElementById("showAllProducts").addEventListener("click", () => {
+    showingReviewableProducts = false;
+    document.getElementById("showAllProducts").hidden = true;
+    filterProducts();
+  });
   loadProducts();
 });
 
@@ -43,7 +54,8 @@ async function loadProducts() {
     const data = await res.json();
     if (data.success) {
       allProducts = data.products;
-      renderProducts(allProducts);
+      if (showingReviewableProducts) filterProducts();
+      else renderProducts(allProducts);
     } else {
       showError(data.message);
     }
@@ -52,18 +64,38 @@ async function loadProducts() {
   }
 }
 
+async function loadReviewableProducts() {
+  try {
+    const response = await fetch("/api/review/reviewable-products", {
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Unable to load products you can review.");
+    }
+    reviewableProducts = result.products || [];
+    showingReviewableProducts = true;
+    document.getElementById("showAllProducts").hidden = false;
+    filterProducts();
+    document.querySelector(".stats-bar").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    showError(err.message || "Unable to load products you can review.");
+  }
+}
+
 function renderProducts(products) {
   const grid = document.getElementById("productGrid");
   const countEl = document.getElementById("productCount");
 
-  countEl.textContent = `Showing ${products.length} product${products.length !== 1 ? "s" : ""}`;
+  const productLabel = showingReviewableProducts ? "reviewable product" : "product";
+  countEl.textContent = `Showing ${products.length} ${productLabel}${products.length !== 1 ? "s" : ""}`;
 
   if (products.length === 0) {
     grid.innerHTML = `
       <div class="no-results">
         <div class="no-results-icon">🔍</div>
-        <h3>No products found</h3>
-        <p>Try adjusting your search or filter.</p>
+        <h3>${showingReviewableProducts ? "No reviewable products found" : "No products found"}</h3>
+        <p>${showingReviewableProducts ? "You need a completed purchase to review a product." : "Try adjusting your search or filter."}</p>
       </div>`;
     return;
   }
@@ -98,7 +130,8 @@ function filterProducts() {
   const category = document.getElementById("categoryFilter").value;
   const sort = document.getElementById("sortFilter").value;
 
-  let filtered = allProducts.filter((p) => {
+  const productsToFilter = showingReviewableProducts ? reviewableProducts : allProducts;
+  let filtered = productsToFilter.filter((p) => {
     const matchSearch =
       p.name.toLowerCase().includes(search) ||
       (p.description && p.description.toLowerCase().includes(search));
@@ -113,10 +146,28 @@ function filterProducts() {
   renderProducts(filtered);
 }
 
-function goToReview(productId, productName) {
-  localStorage.setItem("selectedProductId", productId);
-  localStorage.setItem("selectedProductName", decodeURIComponent(productName));
-  window.location.href = "/review/create";
+async function goToReview(productId, productName) {
+  const token = localStorage.getItem("token");
+  try {
+    const response = await fetch(`/api/review/can-review/${productId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      alert(result.message || "Unable to check whether you can review this product.");
+      return;
+    }
+    if (!result.canReview) {
+      alert("You can't review this item because you haven't purchased it.");
+      return;
+    }
+
+    localStorage.setItem("selectedProductId", productId);
+    localStorage.setItem("selectedProductName", decodeURIComponent(productName));
+    window.location.href = "/review/create";
+  } catch (err) {
+    alert("Unable to check whether you can review this product. Please try again.");
+  }
 }
 
 function logout() {

@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f4f7fb; color: #182230; font-family: Arial, Helvetica, sans-serif; }
+.navbar { min-height: 60px; padding: 10px 5%; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(135deg, #0f4c75, #1b6ca8); color: #fff; }
+.brand { color: #fff; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 20px; }
+.nav-links a { color: #fff; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.nav-links button { padding: 8px 12px; border: 1px solid rgba(255,255,255,.65); border-radius: 5px; background: transparent; color: #fff; cursor: pointer; }
+.content { width: min(100% - 36px, 1100px); margin: 38px auto; }
+.page-heading { margin-bottom: 24px; }
+.page-heading h1 { margin: 0 0 8px; font-size: 2rem; }
+.page-heading p, .page-message { color: #667085; }
+.page-message { margin: 20px 0; }
+.page-message.error { color: #b42318; }
+.review-list { display: grid; gap: 16px; }
+.review-card { padding: 22px 24px; border: 1px solid #e1e7ef; border-radius: 10px; background: #fff; box-shadow: 0 5px 18px rgba(24,34,48,.05); }
+.review-card h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.review-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; color: #667085; font-size: .92rem; }
+.rating { color: #a15c00; font-weight: 700; }
+.review-text { margin: 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .navbar { align-items: flex-start; flex-direction: column; } .nav-links { width: 100%; flex-wrap: wrap; gap: 12px; } .content { margin-top: 28px; } }

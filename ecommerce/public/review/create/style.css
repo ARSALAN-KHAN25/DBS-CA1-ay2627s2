@@ -59,10 +59,42 @@ button {
   cursor: pointer;
 }
 button:hover { background: #194983; }
-.back-button { margin-left: 8px; background: #667085; }
-.back-button:hover { background: #475467; }
 .form-message { min-height: 1.2em; margin: 12px 0 0; color: #247044; }
 .form-message.error { color: #b42318; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 24, 40, .55);
+}
+.modal-backdrop[hidden] { display: none; }
+.success-modal {
+  width: min(100%, 380px);
+  padding: 30px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+  text-align: center;
+}
+.success-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f6ec;
+  color: #16803c;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.success-modal h2 { margin: 0 0 8px; }
+.success-modal p { margin: 0; color: #667085; }
+.success-modal button { min-width: 90px; }
 
 @media (max-width: 640px) {
   .review-card { padding: 24px 20px; }

@@ -34,9 +34,16 @@
       </div>
       <button type="submit">Create</button>
       <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
-      <button id="backButton" class="back-button" type="button">Back</button>
     </form>
   </main>
+  <div id="successModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successTitle" hidden>
+    <section class="success-modal">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 id="successTitle">Review created</h2>
+      <p>Your review has been saved successfully.</p>
+      <button id="successClose" type="button">OK</button>
+    </section>
+  </div>
   <script src="/review/create/script.js"></script>
 </body>
 </html>
