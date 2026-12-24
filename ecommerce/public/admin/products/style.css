@@ -1,3 +1,16 @@
+.navbar { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.admin-layout { display: flex; flex: 1; min-height: calc(100vh - 60px); }
+.admin-sidebar { width: 250px; flex: 0 0 250px; padding: 0 0 20px; background: #1a1a2e; }
+.admin-sidebar-heading { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid rgba(255,255,255,.1); color: #aeb2c1; text-decoration: none; font-size: .9rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.admin-sidebar-heading:hover { color: #fff; background: rgba(255,255,255,.06); }
+.admin-sidebar-link { min-height: 52px; margin-top: 8px; padding: 14px 24px; display: flex; align-items: center; gap: 12px; color: #c8cad5; text-decoration: none; font-size: .9rem; }
+a.admin-sidebar-link:hover { color: #fff; background: rgba(255,255,255,.08); }
+.admin-sidebar-link.active { color: #fff; background: rgba(27,108,168,.25); border-left: 3px solid #1b6ca8; font-weight: 700; }
+.admin-sidebar-link.disabled { color: #85899b; }
+.admin-sidebar-link span { font-size: 1rem; }
+.admin-page-content { flex: 1; min-width: 0; }
+.admin-page-content .page-header { padding: 32px clamp(24px, 4vw, 56px); }
+.admin-page-content .main-content { max-width: 1500px; padding: 28px clamp(20px, 3vw, 48px); }
 .admin-product-message { min-height: 0; margin: 0 0 14px; color: #b42318; }
 .admin-product-message:empty { display: none; }
 .product-rating { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; }
@@ -23,3 +36,9 @@
 .reviews-empty { padding: 22px 14px; text-align: center; color: #667085; }
 .reviews-loading { color: #667085; }
 @media (max-width: 600px) { .reviews-dialog-header, .reviews-content { padding-left: 18px; padding-right: 18px; } .review-item-top { flex-direction: column; gap: 4px; } }
+@media (max-width: 760px) {
+  .admin-sidebar { width: 72px; flex-basis: 72px; }
+  .admin-sidebar-heading { justify-content: center; padding: 0; font-size: 0; }
+  .admin-sidebar-link { justify-content: center; padding: 14px 8px; font-size: 0; }
+  .admin-sidebar-link span, .admin-sidebar-heading span { font-size: 1.1rem; }
+}
