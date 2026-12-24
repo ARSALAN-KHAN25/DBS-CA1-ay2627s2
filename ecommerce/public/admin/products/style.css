@@ -1,0 +1,25 @@
+.admin-product-message { min-height: 0; margin: 0 0 14px; color: #b42318; }
+.admin-product-message:empty { display: none; }
+.product-rating { display: flex; align-items: center; gap: 8px; margin: 0 0 13px; }
+.product-rating-stars { color: #d28b13; letter-spacing: 1px; font-size: 1.08rem; }
+.product-rating-score { color: #667085; font-size: .82rem; }
+.product-review-count { color: #667085; font-size: .78rem; }
+.admin-view-reviews { margin-top: auto; }
+.reviews-dialog { width: min(680px, calc(100% - 32px)); max-height: min(78vh, 760px); margin: auto; padding: 0; border: 0; border-radius: 16px; color: #182230; box-shadow: 0 24px 80px rgba(16,24,40,.28); }
+.reviews-dialog::backdrop { background: rgba(16,24,40,.56); backdrop-filter: blur(3px); }
+.reviews-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 24px 26px 18px; border-bottom: 1px solid #e8edf3; }
+.dialog-eyebrow { margin: 0 0 5px; color: #357da9; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.reviews-dialog-header h2 { margin: 0; font-size: 1.35rem; }
+.dialog-close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f0f4f8; color: #344054; font-size: 1.5rem; cursor: pointer; }
+.reviews-content { display: grid; gap: 12px; max-height: calc(78vh - 100px); overflow-y: auto; padding: 20px 26px 26px; }
+.reviews-summary { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 10px; background: #f4f9fc; }
+.reviews-summary strong { font-size: 1.7rem; color: #1769aa; }
+.reviews-summary span { color: #667085; }
+.review-item { padding: 15px 16px; border: 1px solid #e6ebf1; border-radius: 10px; background: #fff; }
+.review-item-top { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
+.review-item-name { font-weight: 700; color: #344054; }
+.review-item-rating { color: #bd790c; white-space: nowrap; }
+.review-item-text { margin: 0; color: #475467; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reviews-empty { padding: 22px 14px; text-align: center; color: #667085; }
+.reviews-loading { color: #667085; }
+@media (max-width: 600px) { .reviews-dialog-header, .reviews-content { padding-left: 18px; padding-right: 18px; } .review-item-top { flex-direction: column; gap: 4px; } }
