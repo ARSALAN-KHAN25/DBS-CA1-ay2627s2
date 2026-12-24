@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members | HydroMax Shop Admin</title>
+  <link rel="stylesheet" href="/product/retrieve/style.css" />
+  <link rel="stylesheet" href="/admin/products/style.css" />
+  <link rel="stylesheet" href="/admin/members/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="nav-icon">&#128167;</span><span>HydroMax Shop</span></div>
+    <div class="nav-links">
+      <span class="nav-welcome">Admin: <strong id="navUsername">Admin</strong></span>
+      <button class="btn-logout" id="logoutButton" type="button">Logout</button>
+    </div>
+  </nav>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-sidebar-heading" href="/admin/dashboard"><span>&#127968;</span> Dashboard Menu</a>
+      <a class="admin-sidebar-link" href="/admin/dashboard/salesOrderSummary"><span>&#128202;</span> Sales Order Summary</a>
+      <a class="admin-sidebar-link" href="/admin/products/index.html"><span>&#128230;</span> Products</a>
+      <a class="admin-sidebar-link active" href="/admin/members/index.html"><span>&#128101;</span> Members</a>
+      <span class="admin-sidebar-link disabled"><span>&#128722;</span> Orders</span>
+    </aside>
+    <div class="admin-page-content">
+      <header class="page-header">
+        <div class="page-header-inner"><h1>Members</h1><p>View registered members in your shop.</p></div>
+      </header>
+      <main class="members-content">
+        <section class="members-panel">
+          <div class="members-panel-header">
+            <div><h2>All Members</h2><p id="membersCount">Loading members...</p></div>
+            <input id="memberSearch" type="search" placeholder="Search members..." aria-label="Search members" />
+          </div>
+          <p id="membersMessage" class="members-message" role="status" aria-live="polite"></p>
+          <div class="members-table-wrap">
+            <table class="members-table">
+              <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Date of Birth</th><th>Gender</th><th>Role</th></tr></thead>
+              <tbody id="membersTableBody"><tr><td colspan="6" class="members-empty">Loading members...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/admin/members/script.js"></script>
+</body>
+</html>

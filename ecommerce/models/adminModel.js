@@ -48,4 +48,14 @@ const getSalesOrderSummary = async (filters) => {
   return { rows: result.rows, stats: result.rows[0] || null };
 };
 
-module.exports = { getSalesOrderSummary };
+const getMembers = async () => {
+  const result = await query(
+    `SELECT m.id, m.username, m.email, m.dob, m.gender, mr.name AS role_name
+     FROM public.member m
+     JOIN public.member_role mr ON mr.id = m.role
+     ORDER BY m.id`
+  );
+  return result.rows;
+};
+
+module.exports = { getSalesOrderSummary, getMembers };

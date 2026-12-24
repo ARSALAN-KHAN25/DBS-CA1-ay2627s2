@@ -45,4 +45,14 @@ const getSalesOrderSummary = async (req, res) => {
   }
 };
 
-module.exports = { getSalesOrderSummary };
+const getMembers = async (req, res) => {
+  try {
+    const members = await adminModel.getMembers();
+    return res.json({ success: true, members });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ success: false, message: "Unable to load members." });
+  }
+};
+
+module.exports = { getSalesOrderSummary, getMembers };
