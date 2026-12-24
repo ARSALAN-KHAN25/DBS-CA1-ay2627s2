@@ -8,6 +8,21 @@ CREATE OR REPLACE PROCEDURE public.create_review(
 LANGUAGE plpgsql
 AS $$
 BEGIN
+    IF p_member_id IS NULL OR p_member_id < 1 OR p_product_id IS NULL OR p_product_id < 1 THEN
+        RAISE EXCEPTION 'A valid member and product are required.'
+            USING ERRCODE = '22023';
+    END IF;
+
+    IF p_rating IS NULL OR p_rating < 1 OR p_rating > 5 THEN
+        RAISE EXCEPTION 'Rating must be between 1 and 5.'
+            USING ERRCODE = '22023';
+    END IF;
+
+    IF p_review_text IS NULL OR LENGTH(BTRIM(p_review_text)) = 0 THEN
+        RAISE EXCEPTION 'Review text is required.'
+            USING ERRCODE = '22023';
+    END IF;
+
     IF NOT EXISTS (
         SELECT 1
         FROM public.sale_order so
@@ -28,11 +43,6 @@ BEGIN
             USING ERRCODE = '23505';
     END IF;
 
-    IF p_rating < 1 OR p_rating > 5 THEN
-        RAISE EXCEPTION 'Rating must be between 1 and 5.'
-            USING ERRCODE = '22023';
-    END IF;
-
     INSERT INTO public.review (
         member_id,
         product_id,
@@ -45,7 +55,7 @@ BEGIN
         p_member_id,
         p_product_id,
         p_rating,
-        p_review_text,
+        BTRIM(p_review_text),
         CURRENT_TIMESTAMP,
         CURRENT_TIMESTAMP
     );

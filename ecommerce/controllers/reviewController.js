@@ -67,6 +67,12 @@ const updateReview = async (req, res) => {
     return res.json({ success: true, message: "Review updated successfully." });
   } catch (err) {
     console.error(err);
+    if (err.code === "22023") {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    if (err.code === "P0002") {
+      return res.status(404).json({ success: false, message: "Review not found." });
+    }
     return res.status(500).json({ success: false, message: "Unable to update review. Please try again." });
   }
 };
@@ -84,6 +90,12 @@ const deleteReview = async (req, res) => {
     return res.json({ success: true, message: "Review deleted successfully." });
   } catch (err) {
     console.error(err);
+    if (err.code === "22023") {
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    if (err.code === "P0002") {
+      return res.status(404).json({ success: false, message: "Review not found." });
+    }
     if (err.code === "23503") {
       return res.status(409).json({
         success: false,
@@ -114,6 +126,9 @@ const createReview = async (req, res) => {
     return res.status(201).json({ success: true, message: "Review submitted successfully." });
   } catch (err) {
     console.error(err);
+    if (err.code === "22023") {
+      return res.status(400).json({ success: false, message: err.message });
+    }
     if (err.code === "42501") {
       return res.status(403).json({
         success: false,
