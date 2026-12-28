@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | HydroMax Shop Admin</title>
+  <link rel="stylesheet" href="/product/retrieve/style.css" />
+  <link rel="stylesheet" href="/admin/products/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="nav-icon">&#128167;</span><span>HydroMax Shop</span></div>
+    <div class="nav-links">
+      <span class="nav-welcome">Admin: <strong id="navUsername">Admin</strong></span>
+      <button class="btn-logout" id="logoutButton" type="button">Logout</button>
+    </div>
+  </nav>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="admin-sidebar-heading" href="/admin/dashboard"><span>&#127968;</span> Dashboard Menu</a>
+      <a class="admin-sidebar-link" href="/admin/dashboard/salesOrderSummary"><span>&#128202;</span> Sales Order Summary</a>
+      <a class="admin-sidebar-link active" href="/admin/products/index.html"><span>&#128230;</span> Products</a>
+      <a class="admin-sidebar-link" href="/admin/members/index.html"><span>&#128101;</span> Members</a>
+      <a class="admin-sidebar-link" href="/admin/dashboard/salesOrderSummary?view=details"><span>&#128722;</span> Orders</a>
+    </aside>
+    <div class="admin-page-content">
+      <header class="page-header">
+        <div class="page-header-inner">
+          <h1>Products</h1>
+          <p>Browse products and see what customers think.</p>
+        </div>
+      </header>
+      <main class="main-content">
+        <div class="filter-bar">
+          <input type="search" id="searchInput" class="search-input" placeholder="&#128269; Search products..." />
+          <select id="categoryFilter" class="filter-select"><option value="">All Categories</option></select>
+          <select id="sortFilter" class="filter-select">
+            <option value="default">Sort By: Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A-Z</option>
+          </select>
+        </div>
+        <div class="stats-bar"><span id="productCount">Loading products...</span></div>
+        <p id="pageMessage" class="admin-product-message" role="status" aria-live="polite"></p>
+        <section id="productGrid" class="product-grid" aria-label="Products"></section>
+      </main>
+    </div>
+  </div>
+  <dialog id="reviewsDialog" class="reviews-dialog" aria-labelledby="reviewsTitle">
+    <div class="reviews-dialog-header">
+      <div><p class="dialog-eyebrow">Customer feedback</p><h2 id="reviewsTitle">Product reviews</h2></div>
+      <button id="closeReviews" class="dialog-close" type="button" aria-label="Close reviews">&times;</button>
+    </div>
+    <div id="reviewsContent" class="reviews-content"></div>
+  </dialog>
+  <script src="/admin/products/script.js"></script>
+</body>
+</html>

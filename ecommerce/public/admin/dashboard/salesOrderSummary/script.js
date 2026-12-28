@@ -9,6 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   document.getElementById("navUsername").textContent = localStorage.getItem("username") || "Admin";
   document.getElementById("endDate").value = formatInputDate(new Date());
+  if (new URLSearchParams(window.location.search).get("view") === "details") {
+    document.getElementById("viewMode").value = "details";
+    document.getElementById("startDate").value = "";
+  }
   loadSummary();
 });
 

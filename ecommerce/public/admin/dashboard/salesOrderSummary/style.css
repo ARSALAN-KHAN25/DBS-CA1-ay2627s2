@@ -70,25 +70,26 @@ body {
 
 /* ── Sidebar ── */
 .sidebar {
-  width: 220px;
+  width: 250px;
+  flex: 0 0 250px;
   background: #1a1a2e;
   min-height: calc(100vh - 60px);
-  padding: 24px 0;
-  flex-shrink: 0;
+  padding: 0 0 20px;
 }
 
 .sidebar-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  min-height: 64px;
   color: rgba(255,255,255,0.5);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  padding: 0 20px 16px;
+  padding: 0 24px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .sidebar-icon { font-size: 1rem; }
@@ -98,15 +99,17 @@ body {
 }
 
 .sidebar-item {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
+  gap: 12px;
+  padding: 14px 24px;
   color: rgba(255,255,255,0.6);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
   border-left: 3px solid transparent;
+  margin-top: 8px;
 }
 
 .sidebar-item:hover {
@@ -122,6 +125,7 @@ body {
 }
 
 .sidebar-item-icon { font-size: 1rem; }
+.sidebar-product-link { color: inherit; text-decoration: none; width: 100%; display: inline-block; }
 
 /* ── Main Content ── */
 .dashboard-main {
@@ -522,8 +526,15 @@ body {
   .filter-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (max-width: 768px) {
-  .sidebar { display: none; }
+@media (max-width: 760px) {
+  .sidebar { width: 72px; flex-basis: 72px; }
+  .sidebar-header { justify-content: center; padding: 0; font-size: 0; }
+  .sidebar-header .sidebar-icon { font-size: 1.1rem; }
+  .sidebar-header span:last-child { display: none; }
+  .sidebar-item { justify-content: center; padding: 14px 8px; font-size: 0; }
+  .sidebar-item-icon { font-size: 1.1rem; }
+  .sidebar-item > span:not(.sidebar-item-icon) { display: none; }
+  .sidebar-product-link { position: absolute; inset: 0; z-index: 1; display: block; font-size: 0; }
   .stat-cards { grid-template-columns: repeat(2, 1fr); }
   .filter-grid { grid-template-columns: 1fr; }
   .dashboard-main { padding: 16px; }

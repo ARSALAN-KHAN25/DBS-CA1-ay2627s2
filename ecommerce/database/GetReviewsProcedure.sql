@@ -1,11 +1,18 @@
--- Run this against the ecommerce database to enable retrieval of a member's reviews.
-CREATE OR REPLACE PROCEDURE public.get_reviews_by_member(
+-- Retrieve all reviews belonging to a member.
+DROP PROCEDURE IF EXISTS public.get_reviews_by_member(INTEGER, JSONB);
+
+CREATE OR REPLACE PROCEDURE public.get_reviews(
     IN p_member_id INTEGER,
     INOUT p_reviews JSONB
 )
 LANGUAGE plpgsql
 AS $$
 BEGIN
+    IF p_member_id IS NULL OR p_member_id < 1 THEN
+        RAISE EXCEPTION 'A valid member is required.'
+            USING ERRCODE = '22023';
+    END IF;
+
     SELECT COALESCE(
         jsonb_agg(
             jsonb_build_object(
